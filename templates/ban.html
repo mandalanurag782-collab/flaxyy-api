@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flaxyy Ban — Free Fire Ban Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --bg-0: #05060a;
+        --glass: rgba(255, 255, 255, 0.04);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text: #e8ecf5;
+        --text-dim: #8b93a7;
+        --text-mute: #5a6178;
+        --accent-red: #ff2d55;
+        --accent-orange: #ff8a00;
+        --accent-cyan: #00d4ff;
+        --accent-green: #00ffa3;
+        --accent-purple: #a855f7;
+        --accent-pink: #ff2d95;
+    }
+
+    html, body {
+        min-height: 100%;
+        background: var(--bg-0);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        inset: -50%;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(255, 45, 85, 0.18) 0%, transparent 42%),
+            radial-gradient(circle at 85% 25%, rgba(255, 138, 0, 0.14) 0%, transparent 42%),
+            radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 48%),
+            radial-gradient(circle at 90% 80%, rgba(255, 45, 149, 0.12) 0%, transparent 42%);
+        animation: meshDrift 22s ease-in-out infinite alternate;
+        z-index: -2;
+        filter: blur(45px);
+    }
+
+    @keyframes meshDrift {
+        0%   { transform: translate(0, 0) rotate(0deg); }
+        50%  { transform: translate(-3%, 2%) rotate(2deg); }
+        100% { transform: translate(2%, -2%) rotate(-1deg); }
+    }
+
+    body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: -1;
+        pointer-events: none;
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+
+    .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: -1;
+        animation: floatOrb 16s ease-in-out infinite;
+    }
+    .orb.a { width: 420px; height: 420px; top: -120px; left: -120px; background: var(--accent-red); }
+    .orb.b { width: 360px; height: 360px; top: 35%; right: -140px; background: var(--accent-orange); animation-delay: -5s; }
+    .orb.c { width: 320px; height: 320px; bottom: -100px; left: 25%; background: var(--accent-purple); animation-delay: -10s; }
+
+    @keyframes floatOrb {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(35px, -45px) scale(1.12); }
+    }
+
+    .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 56px 22px 80px;
+        position: relative;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeUp 0.7s ease-out both;
+    }
+
+    .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 100px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 22px;
+        backdrop-filter: blur(20px);
+    }
+
+    .brand-pill .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-red);
+        box-shadow: 0 0 12px var(--accent-red);
+        animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .hero-title {
+        font-family: 'Orbitron', 'Inter', sans-serif;
+        font-size: clamp(48px, 11vw, 92px);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 0.95;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, #ff2d55 0%, #ff8a00 35%, #ff2d95 65%, #a855f7 100%);
+        background-size: 220% 220%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientShift 5s ease-in-out infinite;
+        filter: drop-shadow(0 0 30px rgba(255, 45, 85, 0.35));
+        margin-bottom: 6px;
+    }
+
+    .hero-sub {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 16px;
+        padding-left: 0.55em;
+    }
+
+    @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .tagline {
+        font-size: 14px;
+        color: var(--text-dim);
+        line-height: 1.65;
+        max-width: 480px;
+        margin: 0 auto 20px;
+    }
+
+    .tagline span { color: var(--text); font-weight: 600; }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        background: linear-gradient(135deg, rgba(255, 45, 85, 0.12), rgba(255, 138, 0, 0.12));
+        border: 1px solid rgba(255, 45, 85, 0.35);
+        border-radius: 100px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #ff8f7a;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 24px rgba(255, 45, 85, 0.15);
+    }
+
+    .status-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-red);
+        box-shadow: 0 0 10px var(--accent-red);
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    .card {
+        background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 26px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        animation: fadeUp 0.7s ease-out both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: linear-gradient(135deg, rgba(255, 45, 85, 0.22), rgba(255, 138, 0, 0.16));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+    }
+
+    .card-title {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+        font-size: 12px;
+        color: var(--text-mute);
+        margin-top: 2px;
+    }
+
+    .type-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .type-btn {
+        padding: 14px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(0, 0, 0, 0.35);
+        color: var(--text-dim);
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .type-btn .t-main {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .type-btn .t-sub {
+        font-size: 10px;
+        color: var(--text-mute);
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .type-btn:hover {
+        border-color: rgba(255, 45, 85, 0.35);
+        color: var(--text);
+    }
+
+    .type-btn.active {
+        background: linear-gradient(135deg, rgba(255, 45, 85, 0.18), rgba(255, 138, 0, 0.14));
+        border-color: rgba(255, 45, 85, 0.55);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(255, 45, 85, 0.2);
+    }
+
+    .type-btn.active .t-sub { color: #ff9d8a; }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-mute);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .field {
+        width: 100%;
+        padding: 15px 16px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        color: var(--text);
+        outline: none;
+        transition: all 0.25s ease;
+        margin-bottom: 16px;
+        resize: vertical;
+    }
+
+    .field::placeholder { color: var(--text-mute); }
+
+    .field:focus {
+        border-color: rgba(255, 45, 85, 0.55);
+        box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.14);
+        background: rgba(255, 45, 85, 0.03);
+    }
+
+    textarea.field {
+        min-height: 88px;
+        line-height: 1.5;
+        word-break: break-all;
+    }
+
+    .region-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .region-row .field { margin-bottom: 0; }
+
+    .btn-ban {
+        width: 100%;
+        padding: 17px;
+        border: none;
+        border-radius: 14px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff2d55, #ff8a00);
+        color: #05060a;
+        box-shadow: 0 10px 30px rgba(255, 45, 85, 0.35);
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-ban::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+
+    .btn-ban:hover::before { transform: translateX(100%); }
+
+    .btn-ban:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 38px rgba(255, 45, 85, 0.5);
+    }
+
+    .btn-ban:active { transform: translateY(0); }
+
+    .btn-ban:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+    }
+
+    .verdict {
+        display: none;
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+        margin-bottom: 16px;
+        animation: fadeUp 0.5s ease-out both;
+    }
+
+    .verdict.show { display: block; }
+
+    .verdict.banned {
+        background: linear-gradient(135deg, rgba(255, 45, 85, 0.2), rgba(255, 138, 0, 0.12));
+        border: 1px solid rgba(255, 45, 85, 0.5);
+        box-shadow: 0 0 40px rgba(255, 45, 85, 0.25);
+    }
+
+    .verdict.active {
+        background: linear-gradient(135deg, rgba(0, 255, 163, 0.15), rgba(0, 212, 255, 0.1));
+        border: 1px solid rgba(0, 255, 163, 0.45);
+        box-shadow: 0 0 40px rgba(0, 255, 163, 0.2);
+    }
+
+    .verdict.unknown {
+        background: linear-gradient(135deg, rgba(255, 138, 0, 0.15), rgba(168, 85, 247, 0.1));
+        border: 1px solid rgba(255, 138, 0, 0.45);
+    }
+
+    .verdict-label {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+    }
+
+    .verdict.banned .verdict-label { color: #ff5b6e; }
+    .verdict.active .verdict-label { color: var(--accent-green); }
+    .verdict.unknown .verdict-label { color: #ffb347; }
+
+    .verdict-reason {
+        font-size: 12px;
+        color: var(--text-dim);
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .response-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-mute);
+        margin-bottom: 8px;
+    }
+
+    .response-box {
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 15px 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--accent-cyan);
+        min-height: 50px;
+        word-break: break-all;
+        line-height: 1.6;
+        max-height: 340px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+    }
+
+    .response-box.error { color: #ff6b7a; }
+    .response-box.busy { color: #ffb347; }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .info-cell {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 10px 12px;
+    }
+
+    .info-cell .k {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-mute);
+        margin-bottom: 3px;
+    }
+
+    .info-cell .v {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--text);
+        word-break: break-all;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 8px;
+        transition: color 0.2s ease;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-mute);
+        margin-top: 36px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    footer span { color: var(--text-dim); }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+        .wrap { padding: 36px 14px 60px; }
+        .card { padding: 20px; border-radius: 20px; }
+        .info-grid { grid-template-columns: 1fr; }
+        .hero-sub { letter-spacing: 0.32em; font-size: 11px; }
+        .region-row { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="orb c"></div>
+
+<div class="wrap">
+    <header>
+        <div class="brand-pill">
+            <span class="dot"></span>
+            <span>Flaxyy Ban Engine</span>
+        </div>
+        <h1 class="hero-title">FLAXYY BAN</h1>
+        <div class="hero-sub">FREE FIRE • PERMANENT BAN</div>
+        <p class="tagline">
+            <span>Access Token</span> ya <span>JWT</span> daal — instant account status check aur ban flow.
+        </p>
+        <div class="status-badge">
+            <span class="dot"></span>
+            <span>Ban Engine Online</span>
+        </div>
+    </header>
+
+    <section class="card">
+        <div class="card-header">
+            <div class="card-icon">🔐</div>
+            <div>
+                <div class="card-title">Token Input</div>
+                <div class="card-subtitle">Choose type and paste token</div>
+            </div>
+        </div>
+
+        <div class="type-toggle">
+            <button type="button" class="type-btn active" data-type="access">
+                <span class="t-main">Access Token</span>
+                <span class="t-sub">oauth token</span>
+            </button>
+            <button type="button" class="type-btn" data-type="jwt">
+                <span class="t-main">JWT Token</span>
+                <span class="t-sub">eyJ...</span>
+            </button>
+        </div>
+
+        <label class="field-label">Token</label>
+        <textarea class="field" id="token" placeholder="Paste access token or JWT here..." spellcheck="false"></textarea>
+
+        <div class="region-row">
+            <div>
+                <label class="field-label">Region</label>
+                <input type="text" class="field" id="region" value="IND" placeholder="IND" spellcheck="false">
+            </div>
+            <div>
+                <label class="field-label">Open ID (optional)</label>
+                <input type="text" class="field" id="openId" placeholder="auto" spellcheck="false">
+            </div>
+        </div>
+
+        <button class="btn-ban" id="btnBan">
+            ⚔ Execute Ban
+        </button>
+    </section>
+
+    <section class="card" id="resultCard" style="display:none;">
+        <div class="card-header">
+            <div class="card-icon">⚡</div>
+            <div>
+                <div class="card-title">Result</div>
+                <div class="card-subtitle" id="resultSubtitle">—</div>
+            </div>
+        </div>
+
+        <div class="verdict" id="verdict">
+            <div class="verdict-label" id="verdictLabel">—</div>
+            <div class="verdict-reason" id="verdictReason">—</div>
+        </div>
+
+        <div class="info-grid" id="infoGrid"></div>
+
+        <div class="response-label">Raw Response</div>
+        <div class="response-box" id="response">—</div>
+    </section>
+
+    <a href="/" class="back-link">← Back to Blacklist API</a>
+
+    <footer>
+        Flaxyy Ban Engine · <span>Permanent Ban Flow</span>
+    </footer>
+</div>
+
+<script>
+    const tokenEl = document.getElementById('token');
+    const regionEl = document.getElementById('region');
+    const openIdEl = document.getElementById('openId');
+    const btnBan = document.getElementById('btnBan');
+    const resultCard = document.getElementById('resultCard');
+    const resultSubtitle = document.getElementById('resultSubtitle');
+    const verdict = document.getElementById('verdict');
+    const verdictLabel = document.getElementById('verdictLabel');
+    const verdictReason = document.getElementById('verdictReason');
+    const infoGrid = document.getElementById('infoGrid');
+    const responseBox = document.getElementById('response');
+
+    let tokenType = 'access';
+
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tokenType = btn.dataset.type;
+            tokenEl.placeholder = tokenType === 'access'
+                ? 'Paste access token here...'
+                : 'Paste JWT here (eyJ...)';
+        });
+    });
+
+    function setResponse(text, cls = '') {
+        responseBox.textContent = text;
+        responseBox.className = 'response-box ' + cls;
+    }
+
+    function renderInfo(pairs) {
+        infoGrid.innerHTML = '';
+        pairs.filter(p => p[1] !== undefined && p[1] !== null && p[1] !== '')
+            .forEach(([k, v]) => {
+                const cell = document.createElement('div');
+                cell.className = 'info-cell';
+                const key = document.createElement('div');
+                key.className = 'k';
+                key.textContent = k;
+                const val = document.createElement('div');
+                val.className = 'v';
+                val.textContent = String(v);
+                cell.appendChild(key);
+                cell.appendChild(val);
+                infoGrid.appendChild(cell);
+            });
+    }
+
+    btnBan.addEventListener('click', async () => {
+        const token = tokenEl.value.trim();
+        if (!token) {
+            resultCard.style.display = 'block';
+            setResponse('Token required', 'error');
+            return;
+        }
+
+        btnBan.disabled = true;
+        btnBan.textContent = '⏳ Banning...';
+        resultCard.style.display = 'block';
+        resultSubtitle.textContent = 'running...';
+        verdict.className = 'verdict';
+        infoGrid.innerHTML = '';
+        setResponse('Sending request...', 'busy');
+
+        try {
+            const res = await fetch('/ban', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    token,
+                    type: tokenType,
+                    region: regionEl.value.trim() || 'IND',
+                    open_id: openIdEl.value.trim(),
+                }),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                resultSubtitle.textContent = 'error';
+                setResponse(JSON.stringify(data, null, 2), 'error');
+                return;
+            }
+
+            const v = (data.verdict || 'UNKNOWN').toUpperCase();
+            verdict.className = 'verdict show ' + v.toLowerCase();
+            verdictLabel.textContent = v;
+            verdictReason.textContent = data.reason || '—';
+            resultSubtitle.textContent = `${data.platform ? 'platform ' + data.platform + ' · ' : ''}${v}`;
+
+            renderInfo([
+                ['Account UID', data.parsed?.[1] || data.uid],
+                ['Name', data.parsed?.[4]],
+                ['Region', data.parsed?.[3] || regionEl.value.trim()],
+                ['Platform', data.platform],
+                ['Open ID', data.open_id],
+                ['Online IP', data.parsed?.[14]],
+                ['Chat IP', data.parsed?.[32]],
+                ['HTTP Status', data.http_status],
+            ]);
+
+            setResponse(JSON.stringify(data, null, 2));
+
+        } catch (err) {
+            resultSubtitle.textContent = 'failed';
+            setResponse('Request failed: ' + err.message, 'error');
+        } finally {
+            btnBan.disabled = false;
+            btnBan.textContent = '⚔ Execute Ban';
+        }
+    });
+</script>
+
+</body>
+</html>
