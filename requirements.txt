@@ -4,3 +4,4 @@ requests[socks]
 stem
 brotli
 gunicorn
+pycryptodome
